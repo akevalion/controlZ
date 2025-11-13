@@ -1,2 +1,2 @@
 # controlZ
-A web app to manage a building
+A web app to manage a TorreZ 

@@ -2,6 +2,9 @@ from sqlalchemy import Column, Integer, String, Boolean
 from sqlalchemy.orm import relationship
 from .base import Base
 from app.models.user_role import user_role
+from passlib.context import CryptContext
+
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 class User(Base):
     __tablename__ = 'users'
@@ -26,3 +29,7 @@ class User(Base):
             if any(perm.name == permission_name for perm in role.permissions):
                 return True
         return False
+    
+    def verify_password(self, password: str) -> bool:
+        """Verifica si la contraseña proporcionada coincide con la almacenada"""
+        return pwd_context.verify(password, self.password_hash)
